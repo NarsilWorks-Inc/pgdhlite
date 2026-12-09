@@ -121,7 +121,7 @@ func (h *Handle) Ping() (err error) {
 	defer h.mu.RUnlock()
 
 	if h.db == nil {
-		return fmt.Errorf("ping: %s to use", dhl.ErrHandleNoHandle)
+		return fmt.Errorf("ping: %s to use", dhl.ErrHandleDBNotSet)
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
