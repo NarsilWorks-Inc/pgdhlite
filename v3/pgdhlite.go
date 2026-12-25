@@ -1055,12 +1055,13 @@ func (h *PostgreSQLHelper) Now() *time.Time {
 // NowUTC gets the current server date in UTC
 func (h *PostgreSQLHelper) NowUTC() *time.Time {
 	var tm time.Time
-	err := h.QueryRow(`SELECT timezone('UTC',CURRENT_TIMESTAMP);`).Scan(&tm)
+	err := h.QueryRow(`SELECT timezone('UTC', CURRENT_TIMESTAMP);`).Scan(&tm)
 	if err != nil {
 		tm = time.Now().UTC()
 		return &tm
 	}
-	return &tm
+	utc := tm.UTC()
+	return &utc
 }
 
 // Ping sends data packets to check pool connection
