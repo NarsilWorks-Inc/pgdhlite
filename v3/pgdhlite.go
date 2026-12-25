@@ -28,10 +28,11 @@ type PostgreSQLHelper struct {
 	committed bool
 	frames           []bool
 	manualCnt        uint16 // manual-mode nesting
-	vendorStatements []vendorStmt
+	vendorStatements []vendorKeyValue
+	vendorTypes      []vendorKeyValue
 }
 
-type vendorStmt struct {
+type vendorKeyValue struct {
 	Key   string
 	Value string
 }
@@ -44,7 +45,10 @@ func init() {
 // NewHelper instantiates new helper
 func (h *PostgreSQLHelper) NewHelper() dhl.DataHelperLite {
 	return &PostgreSQLHelper{
-		vendorStatements: []vendorStmt{},
+		vendorStatements: []vendorKeyValue{},
+		vendorTypes: []vendorKeyValue{
+			{Key: "boolean", Value: "boolean"},
+		},
 	}
 }
 
@@ -1194,9 +1198,28 @@ func (dh *PostgreSQLHelper) VendorStatement(key string) string {
 	return ""
 }
 
-// VendorStatements Lists the vendor-specific statements implemented in a helper
+// VendorType returns a vendor-specific types. Returns an empty string if not present
+func (dh *PostgreSQLHelper) VendorType(key string) string {
+	for _, vs := range dh.vendorTypes {
+		if strings.EqualFold(vs.Key, key) {
+			return vs.Value
+		}
+	}
+	return ""
+}
+
+// VendorStatements returns the vendor-specific statements implemented in a helper
 func (dh *PostgreSQLHelper) VendorStatements() []string {
 	return []string{}
+}
+
+// VendorTypes returns the vendor-specific types implemented in a helper
+func (dh *PostgreSQLHelper) VendorTypes() []string {
+	stmts := make([]string, 0)
+	for _, vs := range dh.vendorTypes {
+		stmts = append(stmts, vs.Key)
+	}
+	return stmts
 }
 
 func (dh *PostgreSQLHelper) getParamDataInfo() (ph string, pis bool, sch string) {

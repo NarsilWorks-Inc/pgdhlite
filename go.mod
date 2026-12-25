@@ -3,10 +3,10 @@ module github.com/NarsilWorks-Inc/pgdhlite
 go 1.26.0
 
 require (
-	github.com/NarsilWorks-Inc/datahelperlite v0.1.36
+	github.com/NarsilWorks-Inc/datahelperlite v0.1.37
 	github.com/eaglebush/config v0.1.9
 	github.com/eaglebush/datainfo v0.1.2
-	github.com/jackc/pgx/v5 v5.13.0
+	github.com/jackc/pgx/v5 v5.14.0
 	github.com/segmentio/ksuid v1.0.4
 	github.com/shopspring/decimal v1.6.0
 )
